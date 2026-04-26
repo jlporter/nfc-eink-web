@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Paper Quote Flasher</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>E-Paper Flasher</h1>
+            <p>Generate a random funny quote and flash it to your Waveshare 2.7" NFC display.</p>
+        </header>
+
+        <div class="canvas-container">
+            <!-- The canvas represents the exact resolution of the 2.7" E-Paper display: 264x176 -->
+            <canvas id="epaper-canvas" width="264" height="176"></canvas>
+            <div id="loading-overlay" class="hidden">
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="btn-generate" class="btn primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                Generate Quote
+            </button>
+            <button id="btn-flash" class="btn success" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Flash to Display
+            </button>
+        </div>
+        
+        <div id="status-message" class="status-message"></div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
